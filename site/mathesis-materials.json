@@ -1,11 +1,11 @@
 {
-  "schema": "mathesis.materials.v1",
-  "work": "multiplicity-dominance",
-  "version": 3,
-  "repository_url": "https://github.com/mathesis-papers/multiplicity-dominance",
-  "site_url": "https://papers.trureturing.org/multiplicity-dominance/",
   "doi": "10.5281/zenodo.24407822",
   "reading": {},
+  "repository_url": "https://github.com/mathesis-papers/multiplicity-dominance",
+  "schema": "mathesis.materials.v1",
+  "site_url": "https://papers.trureturing.org/multiplicity-dominance/",
   "slides": [],
-  "visualizations": []
+  "version": 3,
+  "visualizations": [],
+  "work": "multiplicity-dominance"
 }
