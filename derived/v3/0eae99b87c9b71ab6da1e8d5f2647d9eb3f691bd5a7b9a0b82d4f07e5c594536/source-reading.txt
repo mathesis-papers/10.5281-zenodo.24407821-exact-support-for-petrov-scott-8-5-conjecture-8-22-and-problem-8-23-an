@@ -1,0 +1,336 @@
+                Exact support for Petrov–Scott, §8.5,
+                 Conjecture 8.22 and Problem 8.23:
+        an application and alternative proof of Flajolet (1980)
+
+                        Haobo Ma                                    Wenlin Zhang
+               ChronoAI Pte Ltd, Singapore                National University of Singapore
+                                                           ChronoAI Pte Ltd, Singapore
+
+                                          8 November 2026
+
+
+                                                 Abstract
+        For Petrov and Scott’s Random Fibonacci words via clone Schur functions (arXiv:
+     2412.21126v2), §8.5, Conjecture 8.22 and Problem 8.23, we apply and give an alternative
+     proof of Flajolet’s (1980, Proposition 3B) coeﬀicient formula to obtain exact multiplicities,
+     support and dominance, with the weight-preserving splitting specified below. For a positive
+     composition κ = (κ1 , . . . , κm ), the multiplicity is
+                                                 ∏ (κi + κi+1 − 1)
+                                                m−1
+                                        N (κ) =                    .
+                                                 i=1
+                                                             κi+1
+
+     A Dyck-path bijection gives a self-contained proof. We characterize all nonzero matrix
+     entries, recover their compositions explicitly, and prove prefix dominance, equal hike and
+     upper triangularity. The printed odd-length splitting omits its final odd part; adding that
+     part restores weight and reproduces the source’s Figure 8. The literal fixed-weight matrix
+     also satisfies the conjectured inequalities, with a smaller support. Further corollaries give
+     explicit moment coeﬀicients, canonical lifts, positive diagonal entries and support counts at
+     each hike.
+
+License. Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+
+1 The composition multiplicity
+The posing source [1, §8.5, pp. 46–47] conjectures upper triangularity, prefix dominance and
+equal hike for its multiplicity matrix (Conjecture 8.22), and asks for composition multiplicities,
+individual matrix entries and exact vanishing conditions (Problem 8.23). The printed statement
+begins “The matrix Nn is upper triangular.” Theorem 1 identifies its classical enumerative
+ingredient; Theorem 4 supplies the source-specific inverse and support.
+    Write Comp(n) for the positive compositions of n and NC(n) for the noncrossing set par-
+titions of {1, . . . , n}. Draw an arc between successive elements of each block. Immediately
+before vertex i, an arc (a, b) is active when a < i ≤ b. Let Hi be the number of active arcs.
+The statistics in Petrov–Scott [1, §8.1, (8.1)] are
+ℓj = #{i : Hi = j},      gj = #{i : i has a predecessor of rank j among active left endpoints}.
+Ranks start at one, in increasing order of the left endpoints. For a noncrossing partition, a
+vertex with a predecessor closes or continues the innermost active block. Its predecessor has
+rank Hi . With p = maxi Hi , Definition 8.16 of [1] therefore gives
+                              z(π) = (ℓ0 , g1 , ℓ1 − g1 , . . . , gp , ℓp − gp ),                    (1)
+
+                                                      1
+with the last coordinate deleted precisely when it is zero. For p = 0 this means z(π) = (n).
+Define N (κ) = #{π ∈ NC(n) : z(π) = κ}, as in Corollary 8.20 and Problem 8.23 of [1].
+Theorem 1. For every κ ∈ Comp(n),
+
+                                             ∏(
+                                             m−1
+                                                   κi + κi+1 − 1
+                                                                )
+                                   N (κ) =                        .                                (2)
+                                                       κi+1
+                                             i=1
+
+The empty product is one. In particular every composition has positive multiplicity.
+Proof. Process the vertices in order, retaining a stack of open blocks. A first but not last
+block element opens a block; a last but not first element closes the top block; an interior block
+element extends the top block; and a singleton starts and finishes its own block. Noncrossing
+is exactly what makes the stack rule applicable. These four possibilities give an up-step, a
+down-step, a transient horizontal step, and a singleton horizontal step, respectively. Transients
+are forbidden at height zero. Conversely these steps reconstruct a unique partition: an up-step
+pushes a new block, a down-step appends its vertex and pops, a transient appends its vertex
+to the top block without popping, and a singleton creates a one-element block. The stack
+guarantees noncrossing.
+    Replace the four step types, respectively, by
+
+                                 U U,        DD,       DU,       U D.                              (3)
+
+This produces a Dyck path of semilength n. Every Dyck path has a unique inverse by grouping
+consecutive steps in pairs; a DU pair at even height zero is impossible. Thus (3) is a bijection.
+    Let Uj , Dj , Sj , Tj count the original up-, down-, singleton and transient steps starting at
+height j. Then
+                        ℓj = Uj + Dj + Sj + Tj , gj = Dj + Tj , Uj−1 = Dj ,                    (4)
+with D0 = T0 = 0. In the doubled path, up-steps ending at height 2j + 1 number Uj + Sj =
+ℓj − gj ; up-steps ending at height 2j number Uj−1 + Tj = gj . At height one the count is
+U0 + S0 = ℓ0 . Consequently the numbers of up-steps ending at successive positive heights are
+exactly the coordinates of (1).
+    Under the contour bijection between Dyck paths and rooted ordered trees, these up-steps
+create the vertices at successive depths. There are κi ordered vertices at depth i. Distributing
+                                                                                         (            )
+                                                                                               i+1 −1
+the κi+1 ordered children among them is a weak composition into κi slots, giving κi +κ       κi+1
+choices. The root has its κ1 children in one way, the last generation has no children, and
+choices at intermediate depths are independent. Their product proves (2). This is the tree-
+profile interpretation of Flajolet’s Stieltjes–Rogers coeﬀicient formula [3, p. 132, Proposition 3B;
+pp. 150–151, Proposition 10(i)]. Flajolet’s Proposition 10(i), footnote 2, attributes an indepen-
+dent derivation to the earlier work of R. C. Read (1979) [4]. This attribution to Read is made
+through Flajolet. The same profile product was stated again in a 2015 MathOverflow question;
+Grinberg supplied an excursion-insertion proof, and Gessel identified Flajolet’s Proposition 3B
+as its source [5].
+
+
+2 Weight-preserving splitting and dominance
+A Fibonacci word is a word over {1, 2}; its weight is the sum of its letters and its hike h is its
+number of twos. For a word with p ≥ 1 twos, write w = 1r0 2 1r1 2 · · · 2 1rp and put
+
+                           σ(w) = (r0 + 1, r1 + 2, . . . , rp−1 + 2, rp + 1).                      (5)
+
+For w = 1n , put σ(w) = (n). These are precisely the positive compositions with interior
+coordinates at least two. Their inverse is denoted Fib. Both maps preserve weight.
+
+                                                   2
+   For m ≥ 2, set p = ⌊m/2⌋ and, when m = 2p, put κ2p+1 = 0. Define
+
+                     A(κ) = (κ1 , κ2 + κ3 , . . . , κ2p−2 + κ2p−1 , κ2p + κ2p+1 ),
+                                                                                      
+                                       ∑ p
+                    B ∗ (κ) = 1 − p +        κ2j+1 , 1 + κ2 , . . . , 1 + κ2p−2 , κ2p  .        (6)
+                                           j=0
+
+For p = 1 the displayed intermediate lists are empty. For m = 1 set A(κ) = B ∗ (κ) = κ.
+    For m ≤ 3 and for even m, (6) agrees with Definition 8.12 of [1]. For odd m = 2p + 1 ≥ 5,
+the printed first coordinate of B sums the first p odd parts rather than all p + 1 of them. That
+definition calls A, B “two auxiliary Fibonacci compositions of n”; its claimed weight for B fails
+in these odd lengths. It follows by addition that
+                           ∑                           ∑
+                                B(κ) = n − κ2p+1 ,        B ∗ (κ) = n.                       (7)
+
+Thus (6) adds κ2p+1 to that first coordinate. Both the 14 August 2025 preprint and the
+journal PDF updated on 5 February 2026 retain the former bound. The associated published
+corrigendum [2] concerns notation rendering and does not supply another splitting formula.
+For instance κ = (1, 1, 1, 1, 1) gives A = (1, 2, 2), B = (1, 2, 1) and B ∗ = (2, 2, 1), corresponding
+to u = 221, literal v = 22 and corrected v = 122. Formula (2) gives multiplicity one, matching
+the (221, 122) entry of Figure 8.
+    For two words of weight n define Nu,v  ∗ = N (κ) when (u, v) = (Fib(A(κ)), Fib(B ∗ (κ))) for
+
+a composition κ ∈ Comp(n), and zero otherwise. The uniqueness needed for this definition
+follows in Theorem 4. Write u ⪰ v when the sum of the first q letters of u is at least the
+corresponding sum for v, for every common prefix length q.
+
+Theorem 2. If Nu,v∗ ̸= 0, then h(u) = h(v) and u ⪰ v. The matrix N ∗ is upper triangular
+                                                                        n
+when its rows and columns are listed in descending lexicographic order.
+
+Proof. Let a = A(κ) and b = B ∗ (κ). For m = 1 the words coincide. Otherwise a, b have p + 1
+coordinates and weight n, so both words have hike p and length n − p. Equation (6) gives
+
+              ai − bi = κ2i−1 − 1 ≥ 0       (2 ≤ i ≤ p),  ap+1 − bp+1 = κ2p+1 ≥ 0.               (8)
+                                                      ∑            ∑
+Since their total sums agree,
+                         ∑     for 1 ≤ j ≤ p we  have    i≤j a i ≤   i≤j bi . By (5) the position of
+the jth two in Fib(a) is i≤j ai − j + 1, so each two of u occurs no later than the corresponding
+two of v. Every prefix of u therefore contains at least as many twos as the corresponding
+prefix of v; adding the prefix length proves dominance. At the first differing letter, dominance
+forces u to have 2 and v to have 1. Thus u precedes v in the stated ordering, proving upper
+triangularity.
+
+Corollary 3. The same dominance, hike and triangularity assertions hold for the literal fixed-
+weight matrix obtained by using the printed B and requiring both indices to have weight n.
+
+Proof. Equation (7) excludes exactly the odd compositions of length at least five. For every
+remaining composition, B = B ∗ , so the literal matrix has a subset of the support of Nn∗ with
+the same entries.
+
+
+3 Exact support and individual entries
+                                                               ∗ = 0. If their common hike
+Theorem 4. Let u, v have weight n ≥ 1. If their hikes differ, Nu,v
+                         ∗ = 1. For common hike p ≥ 1, write a = σ(u) and b = σ(v). Then
+is zero, u = v = 1n and Nu,v
+                             ∗
+                            Nu,v >0       ⇐⇒       a i ≥ bi   (2 ≤ i ≤ p + 1).                    (9)
+
+                                                      3
+For a supported pair its unique composition is
+                    κ1 = a 1 ,
+                   κ2j = bj+1 − 1,          κ2j+1 = aj+1 − bj+1 + 1     (1 ≤ j < p),
+                   κ2p = bp+1 ,                                                                   (10)
+followed by κ2p+1 = ap+1 − bp+1 exactly when this difference is positive. Its entry is given by
+(2).
+Proof. Necessity is (8). Conversely (9) makes every part of (10) positive: bj+1 ≥ 2 for j < p,
+and the endpoints
+               ∑ are positive. The optional last part is positive by its inclusion rule. Summing
+the parts gives i ai = n. Substitution into (6) recovers all coordinates of a and all coordinates
+of b except possibly the first. Equality of total weights then recovers the first coordinate too.
+Formula (2) makes the resulting entry positive. Finally (6) forces every part in (10) and forces
+whether the last part is present, proving uniqueness.
+
+   For the literal matrix, add to (9) the condition ap+1 = bp+1 when p ≥ 2; when p = 1 no
+additional condition is needed. This is an exact vanishing criterion for both interpretations of
+the matrix.
+Corollary 5. The corrected matrix has 2n−1 nonzero entries, and
+                           ∑             ∑                ( )
+                                               ∗      1     2n
+                                 N (κ) =      Nu,v =            .                                 (11)
+                                          u,v
+                                                     n+1 n
+                            κ∈Comp(n)
+
+Proof. Theorem 4 gives an injective correspondence from the 2n−1 positive compositions to
+supported pairs, and Theorem 1 gives positive coeﬀicients.
+                                                   ( ) ( 2n ) The(2n
+                                                                  Dyck
+                                                                     ) paths in its proof are
+partitioned by their height profiles. There are 2n  n − n−1   =   n /(n + 1) Dyck paths, by
+reflecting a path up to its first step below zero.
+
+
+4 Sibling consequences and sharper boundaries
+In this section put κ2p+1 = 0 when m = 2p. For a Fibonacci composition b of length p + 1,
+write dep(b) = (b2 − 1, . . . , bp − 1, bp+1 ); for p = 0 this is the empty list.
+Corollary 6 (Statistics and a canonical lift). For z(π) = κ one has ℓ(π) = A(κ) and g(π) =
+(κ2 , κ4 , . . . , κ2p ) = dep(B ∗ (κ)). The map z : NC(n) → Comp(n) is surjective and has an
+explicit section: at every depth, give all vertices of the next depth to the first vertex of the
+current depth, then apply the contour and paired-step inverse from the proof of Theorem 1.
+Proof. The statistics follow by substituting (1) into (6). For any positive composition, the
+prescribed rooted ordered tree exists: each nonfinal depth has at least one vertex. Its depth
+profile is κ, so its inverse partition has z(π) = κ. This reproves the statistics and surjectivity
+of [1, Lemma 8.17, Proposition 8.18] and gives another canonical lift alongside its Remark 8.19.
+Depletion ignores the first coordinate, so replacing B by B ∗ does not change g or the moment
+monomial.
+                                                                ∑          ∏       ℓj (π) ∏      gj (π)
+Corollary 7 (Explicit moment coeﬀicients). Define Mn =            π∈NC(n)     j≥0 cj+1      j≥1 tj
+for commuting indeterminates cj , tj . Then
+                                    (m−1 (               )
+                             ∑        ∏ κi + κi+1 − 1)          ∏
+                                                                p
+                                                                   κ2j +κ2j+1 κ2j
+                                                             κ1
+                   Mn =                                     c1    cj+1       tj .                (12)
+                                                κi+1
+                        κ∈Comp(n)     i=1                         j=1
+
+Under the totally positive specialization of [1, Proposition 8.8, Corollary 8.20], Mn is its nth
+Stieltjes moment.
+
+                                                    4
+Proof. Group partitions by z(π), use Corollary 6 for the exponents, and apply (2) to the size
+of each fiber. This makes the coeﬀicients of the source’s moment expansion explicit; their
+underlying Stieltjes–Rogers formula is Flajolet’s [3, Proposition 3B].
+
+Corollary 8 (Diagonal, hike blocks and support counts). Every diagonal entry of both matrices
+is positive. Their rows and columns are nonempty, and the matrices are invertible over Q.
+They                        (n) distinct hikes. For p ≥ 1, the corrected hike-p block has exactly
+( n ) have zero entries between
+  2p  nonzero entries, with  r (= 0)for r > n. The hike-zero block has one entry. For n ≥ 2 the
+literal matrix has 2 n−2 + 1 + n−1
+                                 2   nonzero entries; at n = 1 it has one.
+
+Proof. In (10), take a = b = σ(w). This gives κ = (n) if p = 0, and otherwise an even-
+length composition with first part a1 , last part ap+1 , and intermediate pairs (aj+1 − 1, 1) for
+1 ≤ j < p. It splits to (w, w) even for the printed B. Thus (2) gives positive diagonal entries,
+both projections of the splitting are surjective as in [1, Lemma 8.14], and triangularity gives a
+nonzero determinant. Distinct hikes have zero entries by Theorem 4.
+    Hike( p ≥) 1 corresponds
+                  ( )      ( n )precisely to composition lengths 2p and 2p + 1. Their counts
+          n−1
+sum to 2p−1    + n−12p   =  2p . For the literal matrix only length one, length three and even
+lengths remain. For n ≥ 2, the even lengths contribute 2n−2 (pair subsets of the n− 1(separator
+                                                                                           )
+positions by toggling one fixed position), and lengths one and three contribute 1 and n−12 .
+
+Corollary 9 (The two one-alphabet specializations). Setting all cj = 1, or setting all tj = 1, in
+(12) leaves exactly #YFn distinct monomials, each with positive integer coeﬀicient, as observed
+in [1, §8.5, opening paragraph].
+
+Proof. For tj = 1, the exponent list is A(κ) = σ(u). For cj = 1, it is dep(σ(v)), which
+determines σ(v) at fixed weight by recovering its first coordinate. Every u and every v occurs
+by the diagonal construction in Corollary 8; all coeﬀicients in (12) are positive.
+
+Corollary 10 (Dominance does not characterize support). The converse of Conjecture 8.22
+is not asserted in the source and fails: u = 221 dominates v = 212 and both have hike two, but
+   ∗
+N221,212 = N221,212 = 0.
+
+Proof. The prefix sums are (2, 4, 5) and (2, 3, 5). The row compositions are (1, 2, 2) and (1, 3, 1),
+so (9) fails at their second coordinate. The literal support is smaller.
+
+
+
+
+                                                 5
+5 Coverage and verification scope
+  Source item in [1]        Mathematical coverage
+  Problem 8.23: N (κ)       Answered: yes, by (2). Reproved; prior coeﬀicient formula Flajolet
+                            (1980), Proposition 3B.
+  Problem 8.23: entries     Answered: yes, by Theorem 4, (10), and the literal variant.
+  and zeros
+  Conjecture 8.22           Proved: Theorem 2 for (6), Corollary 3 for the literal fixed-weight matrix.
+  Definition 8.12: weight   Refuted-and-corrected for odd m ≥ 5: the five-part example and (7)
+  claim                     identify the deficit; (6) restores weight.
+  Lemma 8.14                Reproved; prior proof Petrov–Scott (2025). Theorem 4 gives injectivity,
+                            Corollary 8 gives both surjections for the corrected map.
+  Lemma 8.17; Proposi-      Reproved; prior proofs Petrov–Scott (2025). Corollary 6 gives the statis-
+  tion 8.18                 tics and surjectivity.
+  Remark 8.19               Alternative canonical lift in Corollary 6; existence was already established
+                            by Petrov–Scott (2025).
+  Corollary 8.20            Reproved with explicit coeﬀicients in (12); prior moment expansion
+                            Petrov–Scott (2025), coeﬀicient formula Flajolet (1980).
+  §8.5, opening observa-    Reproved; prior observation Petrov–Scott (2025). Corollary 9 counts
+  tion                      both specialized alphabets.
+  Figure 8                  Finite check: all 64 entries agree with (2), (6), (10).
+  Converse;      refined    Not posed; obstruction proved in Corollary 10; counts and invertibility
+  counts                    proved in Corollary 8.
+  Other questions in §18    Not covered: Problems 4.10, 7.4, 7.5, 10.5; Conjecture 6.3; promotion,
+                            truncations, and involution directions.
+
+    The Lean declaration PetrovScottMultiplicityDominance.result states the literal fixed-
+weight conclusion of Corollary 3, using the printed B and its defined noncrossing-partition mul-
+tiplicity. Its hypotheses require both words to have the same positive weight; it does not state
+the corrected-matrix claim or the product formula. The declaration uses UnaryGapWords.gap
+to concatenate runs of ones separated by twos in its reverse-word comparison. This is a word
+constructor, not a multiplicity theorem. The product formula, correction, corrected-matrix
+theorem and exact support are established by the written proofs above. The accompanying
+exact-integer checker independently enumerates set partitions and Dyck paths through n = 9,
+word pairs through n = 12, and compositions through n = 16. It also checks the moment ex-
+ponents, canonical lifts, diagonal entries and refined support counts, and the explicit converse
+counterexample. These finite checks complement, rather than replace, the all-n proofs.
+
+
+References
+[1] L. Petrov and J. Scott, Random Fibonacci words via clone Schur functions, Forum of Mathematics,
+    Sigma 14 (2026), e15, 1–90. doi:10.1017/fms.2025.10165. Posing locators: Definitions 8.12, 8.16 and
+    8.21, Conjecture 8.22, Problem 8.23; also arXiv:2412.21126v2 (14 August 2025), pp. 43–47.
+[2] L. Petrov and J. Scott, Random Fibonacci Words via Clone Schur Functions—Corrigendum, Forum
+    of Mathematics, Sigma 14 (2026), e46, 1. doi:10.1017/fms.2026.10186 (27 March 2026).
+[3] P. Flajolet, Combinatorial aspects of continued fractions, Discrete Mathematics 32 (1980), 125–161,
+    especially p. 132, Proposition 3B. doi:10.1016/0012-365X(80)90050-3.
+[4] R. C. Read, The chord intersection problem, Annals of the New York Academy of Sciences
+    319 (1979), 444–454. doi:10.1111/j.1749-6632.1979.tb32822.x. Attribution via Flajolet [3, Propo-
+    sition 10(i), footnote 2].
+[5] D. Grinberg and I. Gessel, answers to Number of Dyck paths with prescribed number of edges,
+    MathOverflow, 20 February 2015. Grinberg’s insertion proof; Gessel’s reference to Flajolet.
+
+
+                                                   6
+
